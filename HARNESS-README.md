@@ -1,0 +1,8 @@
+# AI-first harness overlay
+Copy contents into the repository root (including hidden directories). Review existing files before replacing them. This is an overlay, not a Spring project; it intentionally does not overwrite README.md or pom.xml.
+Assumptions: Java 21 in CI, Maven Wrapper, existing Spring Boot project. Align CI Java version with pom.xml. Configure JUnit, ArchUnit and any integration-test plugin/services in the host project. The architecture command expects ArchitectureTest. No production deployment or auto-merge workflow included.
+Use VS Code Copilot agent mode, Copilot CLI or supported cloud agent features. Skills live in .agents/skills, shared with other compatible agents. Path-specific instruction and custom agent support varies by client. If a skill is not discovered, reference its SKILL.md explicitly.
+Examples: /create-endpoint add PATCH /users/{id}; /create-integration add user-created messaging; /fix-bug investigate duplicate users. Slash availability depends on client. You can also request the skill by name.
+Custom agents are prompt-defined roles, not automatic orchestration or security sandboxes. Use independent review sessions and enforce permissions in the actual runtime/CI. Do not add MCP or multi-agent loops until a real need exists.
+For factory evolution, track task ID, model, tokens if exposed, duration, attempts, changed files, verification and human acceptance. Begin with one agent and human-reviewed PRs; add isolated worktrees, bounded retries and orchestration later.
+References: https://docs.github.com/en/copilot/reference/customization-cheat-sheet ; https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills
